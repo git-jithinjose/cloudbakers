@@ -9,16 +9,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <style>
     :root {
-      --bg: #17110c;
-      --bg-warm: #241911;
-      --cream: #f5ecde;
-      --cream-soft: #cbbba6;
-      --honey: #e3a75a;
-      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --bg-dark: #110d0a;
+      --cream: #f7efe2;
+      --muted: #b8a895;
+      --gold: #e5a352;
+      --amber: #c76f28;
+      --butter: #f4cf86;
+      --sage: #6ba37d;
+      --sage-soft: rgba(107, 163, 125, 0.14);
+      --border: rgba(246, 232, 210, 0.12);
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
@@ -35,415 +39,453 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background-color: var(--bg);
+      background-color: var(--bg-dark);
       color: var(--cream);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
     }
 
-    .page {
-      position: relative;
-      height: 100svh;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(1.25rem, 3.5vh, 2.25rem) clamp(1.5rem, 5vw, 4rem);
-      background:
-        radial-gradient(ellipse 80% 65% at 68% 18%, rgba(227, 167, 90, 0.13) 0%, rgba(227, 167, 90, 0) 65%),
-        radial-gradient(ellipse 70% 60% at 25% 85%, rgba(168, 92, 34, 0.12) 0%, rgba(168, 92, 34, 0) 65%),
-        linear-gradient(165deg, #211710 0%, #150f0b 55%, #110c09 100%);
+    body {
+      background: radial-gradient(circle at 50% 0%, #241911 0%, var(--bg-dark) 58%);
     }
 
-    /* Soft morning window sunbeam */
-    .sunbeam {
-      position: absolute;
-      top: -15%;
-      right: -8%;
-      width: 65vw;
-      height: 120vh;
-      background: linear-gradient(130deg,
-          rgba(255, 224, 174, 0) 15%,
-          rgba(255, 224, 174, 0.045) 45%,
-          rgba(227, 167, 90, 0.025) 60%,
-          rgba(255, 224, 174, 0) 80%);
-      transform: rotate(-14deg);
-      pointer-events: none;
-      z-index: 1;
-      animation: sunlightShift 14s ease-in-out infinite alternate;
-    }
-
-    /* Flour dust & natural steam canvas */
-    #bakery-canvas {
-      position: absolute;
+    #ambient-canvas {
+      position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 0;
       pointer-events: none;
-      z-index: 2;
     }
 
-    /* Subtle tactile paper grain */
     .grain {
-      position: absolute;
+      position: fixed;
       inset: 0;
+      z-index: 1;
       pointer-events: none;
-      z-index: 3;
-      opacity: 0.04;
-      background-image: radial-gradient(rgba(255, 244, 228, 0.75) 0.6px, transparent 0.6px);
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255, 240, 220, 0.7) 0.5px, transparent 0.5px);
       background-size: 3px 3px;
     }
 
-    header,
-    main,
-    footer {
+    .page {
       position: relative;
-      z-index: 4;
+      z-index: 2;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
     }
 
-    header {
+    .topbar {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
+      padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
+      background: linear-gradient(to bottom, rgba(17, 13, 10, 0.85), rgba(17, 13, 10, 0));
     }
 
     .brand {
-      font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-      font-weight: 500;
-      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
       color: var(--cream);
     }
 
-    .origin {
-      font-size: 0.8rem;
-      letter-spacing: 0.16em;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(229, 163, 82, 0.14);
+      border: 1px solid rgba(229, 163, 82, 0.3);
+      color: var(--gold);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--cream-soft);
-      opacity: 0.82;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--cream);
+    }
+
+    .pill-ireland {
+      border-color: rgba(107, 163, 125, 0.32);
+      background: var(--sage-soft);
+      color: #a9d9b7;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      animation: pulseGlow 2.2s ease-in-out infinite;
     }
 
     main {
       flex: 1;
       min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 0.5rem 1.5rem 1rem;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      width: 100%;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: clamp(0.9rem, 2.5vh, 1.8rem);
-      padding: 0.5rem 0;
     }
 
-    /* Handcrafted organic cake illustration */
-    .bake-stage {
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: revealUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-title .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(105%);
+      animation: wordRise 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-title .line:nth-child(1) .word {
+      animation-delay: 0.22s;
+    }
+
+    .hero-title .line:nth-child(2) .word {
+      animation-delay: 0.38s;
+      font-style: italic;
+      background: linear-gradient(120deg, var(--cream) 10%, var(--butter) 52%, var(--amber) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 48ch;
+      color: var(--muted);
+      font-size: clamp(0.98rem, 1.7vw, 1.12rem);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: revealUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    .hero-emblem-wrap {
       position: relative;
-      width: min(320px, 68vw, 34vh);
-      aspect-ratio: 1.18 / 1;
+      width: min(310px, 72vw);
+      height: min(200px, 28vh);
       display: grid;
       place-items: center;
       opacity: 0;
-      transform: translateY(10px);
-      animation: settleIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+      transform: scale(0.94);
+      animation: heroStageIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
     }
 
-    .bake-warmth {
+    .oven-halo {
       position: absolute;
-      width: 86%;
-      height: 82%;
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(227, 152, 66, 0.22) 0%, rgba(181, 93, 30, 0.08) 55%, transparent 78%);
-      filter: blur(22px);
-      animation: ovenWarmth 7.5s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(229, 163, 82, 0.32) 0%, rgba(199, 111, 40, 0.1) 48%, transparent 72%);
+      filter: blur(18px);
+      animation: breatheGlow 4.5s ease-in-out infinite;
     }
 
-    .cake-art {
+    .hero-croissant-svg {
       width: 100%;
       height: auto;
       overflow: visible;
-      filter: drop-shadow(0 22px 32px rgba(8, 5, 3, 0.65));
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
     }
 
-    .copy-block {
-      max-width: 660px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(0.65rem, 1.6vh, 1.05rem);
+    .steam-path {
+      fill: none;
+      stroke: rgba(247, 239, 226, 0.42);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: steamRise 3.8s ease-in-out infinite;
     }
 
-    .kicker {
-      font-size: 0.78rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--honey);
-      opacity: 0;
-      animation: fadeSlow 1.2s ease 0.35s forwards;
+    .steam-path.s2 {
+      animation-delay: 1.1s;
     }
 
-    h1 {
-      font-family: var(--font-serif);
-      font-weight: 500;
-      font-size: clamp(2.5rem, 6.2vw, 4.9rem);
-      line-height: 0.98;
-      letter-spacing: -0.015em;
-      color: var(--cream);
-      opacity: 0;
-      transform: translateY(12px);
-      animation: settleIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+    .steam-path.s3 {
+      animation-delay: 2.1s;
     }
 
-    h1 em {
-      font-style: italic;
-      font-weight: 400;
-      color: #f0c98a;
+    .croissant-float {
+      transform-origin: center;
+      animation: gentleFloat 5.5s ease-in-out infinite;
     }
 
-    .lead {
-      font-size: clamp(0.94rem, 1.5vw, 1.08rem);
-      line-height: 1.65;
-      color: var(--cream-soft);
-      max-width: 44ch;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: settleIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+    .crust-shimmer {
+      animation: crustShimmer 4.8s ease-in-out infinite;
     }
 
     footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      padding: 0 clamp(1.25rem, 4vw, 3rem) 1.25rem;
       font-size: 0.78rem;
-      color: var(--cream-soft);
-      opacity: 0.65;
-      letter-spacing: 0.04em;
+      color: var(--muted);
+      opacity: 0.7;
+      letter-spacing: 0.03em;
     }
 
-    @keyframes settleIn {
+    @keyframes revealUp {
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
-    @keyframes fadeSlow {
+    @keyframes wordRise {
       to {
-        opacity: 0.92;
-      }
-    }
-
-    @keyframes sunlightShift {
-      0% {
-        opacity: 0.75;
-        transform: rotate(-14deg) translateX(0);
-      }
-
-      100% {
         opacity: 1;
-        transform: rotate(-12deg) translateX(-2.5vw);
+        transform: translateY(0);
       }
     }
 
-    @keyframes ovenWarmth {
+    @keyframes heroStageIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
 
+    @keyframes pulseGlow {
       0%,
       100% {
-        transform: scale(0.96);
-        opacity: 0.72;
+        opacity: 0.7;
+        transform: scale(0.92);
       }
 
       50% {
-        transform: scale(1.06);
-        opacity: 0.96;
+        opacity: 1;
+        transform: scale(1.08);
       }
     }
 
-    @media (max-width: 600px) {
-      .bake-stage {
-        width: min(260px, 72vw, 30vh);
+    @keyframes breatheGlow {
+      0%,
+      100% {
+        transform: scale(0.94);
+        opacity: 0.7;
       }
 
-      footer {
-        flex-direction: column;
-        gap: 0.25rem;
-        text-align: center;
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    @keyframes steamRise {
+      0% {
+        stroke-dashoffset: 48;
+        opacity: 0;
+      }
+
+      25% {
+        opacity: 0.7;
+      }
+
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes crustShimmer {
+      0%,
+      100% {
+        opacity: 0.45;
+      }
+
+      50% {
+        opacity: 0.9;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .topbar-right .pill-ireland {
+        display: none;
+      }
+
+      .hero-emblem-wrap {
+        height: 160px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-
-      .sunbeam,
-      .bake-warmth,
-      .bake-stage,
-      .kicker,
-      h1,
-      .lead {
+      .hero-eyebrow,
+      .hero-copy,
+      .hero-emblem-wrap,
+      .hero-title .word,
+      .live-dot,
+      .oven-halo,
+      .steam-path,
+      .croissant-float,
+      .crust-shimmer {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
+      }
+
+      .hero-title .line:nth-child(2) .word {
+        color: var(--butter);
+        background: none;
+        -webkit-background-clip: unset;
+        background-clip: unset;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="page">
-    <div class="sunbeam" aria-hidden="true"></div>
-    <canvas id="bakery-canvas" aria-hidden="true"></canvas>
-    <div class="grain" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
 
-    <header>
-      <div class="brand">Cloudbakers</div>
-      <div class="origin">Ireland</div>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H7a4 4 0 0 1-.4-7.98A5.5 5.5 0 0 1 17.3 9.2 3.5 3.5 0 0 1 17.5 19Z" />
+          </svg>
+        </span>
+        <span class="brand-name">Cloudbakers</span>
+      </a>
+
+      <div class="topbar-right">
+        <span class="pill pill-ireland">Ireland</span>
+        <span class="pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          Coming Soon
+        </span>
+      </div>
     </header>
 
     <main>
-      <div class="bake-stage" id="bake-stage" aria-hidden="true">
-        <div class="bake-warmth"></div>
-        <!-- Handcrafted layered artisan cake on a ceramic pedestal stand -->
-        <svg class="cake-art" viewBox="0 0 340 280" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="cake-texture" x="-5%" y="-5%" width="110%" height="110%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="11" result="noise" />
-              <feColorMatrix type="matrix" values="
-                0 0 0 0 0.25
-                0 0 0 0 0.14
-                0 0 0 0 0.06
-                0 0 0 0.14 0" in="noise" result="warmNoise" />
-              <feComposite in="warmNoise" in2="SourceGraphic" operator="atop" />
-            </filter>
+      <div class="hero-inner">
+        <div class="hero-eyebrow">Cloudbakers &middot; Ireland &middot; Coming Soon</div>
 
-            <linearGradient id="spongeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#c47835" />
-              <stop offset="45%" stop-color="#df9a52" />
-              <stop offset="100%" stop-color="#a45c22" />
-            </linearGradient>
+        <h1 class="hero-title">
+          <span class="line"><span class="word">Crafted in Layers.</span></span>
+          <span class="line"><span class="word">Rising Soon.</span></span>
+        </h1>
 
-            <linearGradient id="creamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#e5d5bc" />
-              <stop offset="42%" stop-color="#f7efe2" />
-              <stop offset="100%" stop-color="#d2bfa2" />
-            </linearGradient>
-
-            <linearGradient id="ganacheGrad" x1="15%" y1="0%" x2="85%" y2="100%">
-              <stop offset="0%" stop-color="#6b371b" />
-              <stop offset="55%" stop-color="#47210e" />
-              <stop offset="100%" stop-color="#2b1206" />
-            </linearGradient>
-
-            <linearGradient id="standGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#c8b9a5" />
-              <stop offset="45%" stop-color="#efe6d8" />
-              <stop offset="100%" stop-color="#a89782" />
-            </linearGradient>
-
-            <radialGradient id="berryGrad" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#a63043" />
-              <stop offset="65%" stop-color="#661423" />
-              <stop offset="100%" stop-color="#380811" />
-            </radialGradient>
-
-            <radialGradient id="tableShadow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#050302" stop-opacity="0.72" />
-              <stop offset="72%" stop-color="#050302" stop-opacity="0.24" />
-              <stop offset="100%" stop-color="#050302" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-
-          <!-- Soft resting shadow -->
-          <ellipse cx="170" cy="258" rx="108" ry="14" fill="url(#tableShadow)" />
-
-          <!-- Ceramic pedestal cake stand -->
-          <path d="M126 254 C126 246, 148 242, 156 239 L156 218 L184 218 L184 239 C192 242, 214 246, 214 254 C194 259, 146 259, 126 254 Z" fill="url(#standGrad)" />
-          <ellipse cx="170" cy="214" rx="112" ry="15" fill="#d9cbb7" />
-          <ellipse cx="170" cy="211" rx="110" ry="13" fill="#f2e9da" />
-          <ellipse cx="170" cy="211" rx="92" ry="9" fill="#000" fill-opacity="0.12" />
-
-          <!-- Subtle crumbs & icing sugar on stand -->
-          <g fill="#d89752" fill-opacity="0.55">
-            <circle cx="88" cy="212" r="1.4" />
-            <circle cx="96" cy="215" r="0.9" />
-            <circle cx="248" cy="213" r="1.3" />
-            <circle cx="256" cy="210" r="1" />
-          </g>
-
-          <!-- Artisan 3-layer semi-naked cake -->
-          <g filter="url(#cake-texture)">
-            <!-- Cake body base -->
-            <path d="M98 106 L98 205 C98 214, 242 214, 242 205 L242 106 Z" fill="url(#spongeGrad)" />
-
-            <!-- Horizontal buttercream filling bands (organic hand-spread edges) -->
-            <path d="M98 138 C130 143, 210 142, 242 138 L242 149 C210 153, 130 154, 98 149 Z" fill="url(#creamGrad)" />
-            <path d="M98 172 C132 177, 208 176, 242 172 L242 183 C208 187, 132 188, 98 183 Z" fill="url(#creamGrad)" />
-
-            <!-- Light semi-naked frosted smears across the sides -->
-            <path d="M98 110 C124 115, 165 113, 198 117 L194 209 C160 212, 122 211, 98 205 Z" fill="url(#creamGrad)" fill-opacity="0.72" />
-            <path d="M188 114 C210 112, 228 110, 242 108 L242 205 C228 209, 208 210, 188 209 Z" fill="url(#creamGrad)" fill-opacity="0.45" />
-
-            <!-- Subtle spatula ridges in frosting -->
-            <path d="M104 126 C135 129, 175 129, 224 126" fill="none" stroke="#fffaf0" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round" />
-            <path d="M106 161 C142 164, 186 164, 232 160" fill="none" stroke="#fffaf0" stroke-opacity="0.32" stroke-width="1.4" stroke-linecap="round" />
-            <path d="M104 195 C140 198, 188 198, 234 194" fill="none" stroke="#fffaf0" stroke-opacity="0.3" stroke-width="1.4" stroke-linecap="round" />
-
-            <!-- Top frosting surface -->
-            <ellipse cx="170" cy="106" rx="72" ry="12" fill="#f9f2e6" />
-
-            <!-- Dark chocolate / caramel ganache crown & organic drips -->
-            <path d="
-              M98 106
-              C98 97, 242 97, 242 106
-              L242 122
-              C239 128, 235 128, 234 119
-              C232 112, 226 112, 224 134
-              C223 144, 217 144, 216 122
-              C214 113, 204 113, 202 126
-              C200 133, 195 133, 193 118
-              C188 114, 176 115, 174 148
-              C173 160, 165 160, 164 124
-              C162 115, 150 115, 148 131
-              C146 139, 140 139, 138 120
-              C134 114, 124 115, 122 140
-              C121 150, 114 150, 113 121
-              C110 114, 103 115, 101 128
-              C100 134, 98 131, 98 120 Z"
-              fill="url(#ganacheGrad)" />
-            <ellipse cx="170" cy="105" rx="70" ry="10.5" fill="url(#ganacheGrad)" />
-            <!-- Gloss highlight on ganache -->
-            <path d="M126 102 C148 97, 192 97, 214 102" fill="none" stroke="#9d6442" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
-
-            <!-- Botanical herb leaves -->
-            <path d="M186 96 C198 84, 214 82, 220 90 C210 96, 196 99, 186 96 Z" fill="#4f744c" />
-            <path d="M148 98 C136 88, 122 89, 118 96 C128 100, 139 101, 148 98 Z" fill="#3f613d" />
-
-            <!-- Hand-shaded berries on top -->
-            <circle cx="157" cy="96" r="10.5" fill="url(#berryGrad)" />
-            <circle cx="154" cy="92" r="2.2" fill="#f7cfd6" fill-opacity="0.45" />
-
-            <circle cx="176" cy="93" r="11.5" fill="url(#berryGrad)" />
-            <circle cx="172" cy="89" r="2.4" fill="#f7cfd6" fill-opacity="0.48" />
-
-            <circle cx="192" cy="99" r="9.5" fill="url(#berryGrad)" />
-            <circle cx="189" cy="95" r="2" fill="#f7cfd6" fill-opacity="0.42" />
-
-            <!-- Delicate whipped cream quenelle / swirl peak -->
-            <path d="M158 103 C158 96, 174 96, 176 103 C172 107, 162 107, 158 103 Z" fill="#fbf4e8" />
-          </g>
-        </svg>
-      </div>
-
-      <div class="copy-block">
-        <div class="kicker">Coming Soon</div>
-        <h1>Crafted in Layers.<br /><em>Rising Soon.</em></h1>
-        <p class="lead">
-          Light sponge, whipped cream, and handcrafted finishes.
+        <p class="hero-copy">
+          Stone-milled flour, cold cultured butter, and unhurried morning heat.
           Cloudbakers Ireland is preparing our new home online.
         </p>
+
+        <div class="hero-emblem-wrap" aria-hidden="true">
+          <div class="oven-halo"></div>
+          <svg class="hero-croissant-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="crustGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#f7d691" />
+                <stop offset="45%" stop-color="#df9342" />
+                <stop offset="100%" stop-color="#9e4d17" />
+              </linearGradient>
+              <linearGradient id="crustInner" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe7b3" />
+                <stop offset="100%" stop-color="#c97228" />
+              </linearGradient>
+            </defs>
+
+            <path class="steam-path s1" d="M115 58 C108 42, 124 30, 114 14" />
+            <path class="steam-path s2" d="M160 48 C153 32, 170 20, 160 4" />
+            <path class="steam-path s3" d="M205 58 C198 42, 214 30, 204 14" />
+
+            <g class="croissant-float">
+              <path d="M44 134 C38 114, 58 92, 86 86 L98 134 C76 144, 52 146, 44 134 Z" fill="#a8561c" />
+              <path d="M276 134 C282 114, 262 92, 234 86 L222 134 C244 144, 268 146, 276 134 Z" fill="#a8561c" />
+              <path d="M74 128 C72 95, 96 72, 126 68 L132 134 C108 142, 82 140, 74 128 Z" fill="url(#crustGrad)" />
+              <path d="M246 128 C248 95, 224 72, 194 68 L188 134 C212 142, 238 140, 246 128 Z" fill="url(#crustGrad)" />
+              <path d="M112 128 C110 80, 134 56, 160 56 C186 56, 210 80, 208 128 C184 142, 136 142, 112 128 Z"
+                fill="url(#crustInner)" />
+              <path class="crust-shimmer" d="M132 76 C148 68, 172 68, 188 76" fill="none" stroke="#fff3d6"
+                stroke-width="2.5" stroke-linecap="round" />
+              <path class="crust-shimmer" d="M96 92 C104 86, 112 83, 120 82" fill="none" stroke="#fff3d6" stroke-width="2"
+                stroke-linecap="round" />
+              <path class="crust-shimmer" d="M224 92 C216 86, 208 83, 200 82" fill="none" stroke="#fff3d6"
+                stroke-width="2" stroke-linecap="round" />
+              <path d="M120 74 C124 96, 124 114, 120 132" fill="none" stroke="#7c380f" stroke-opacity="0.45"
+                stroke-width="2" stroke-linecap="round" />
+              <path d="M200 74 C196 96, 196 114, 200 132" fill="none" stroke="#7c380f" stroke-opacity="0.45"
+                stroke-width="2" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
       </div>
     </main>
 
     <footer>
-      <span>&copy; <span id="year">2026</span> Cloudbakers Ireland</span>
-      <span>Artisan Cakes &middot; Coming Soon</span>
+      &copy; <span id="year">2026</span> Cloudbakers Ireland
     </footer>
   </div>
 
@@ -451,155 +493,75 @@
     (function () {
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      const canvas = document.getElementById("bakery-canvas");
-      const ctx = canvas.getContext("2d");
-      const bakeStage = document.getElementById("bake-stage");
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      let width = 0;
-      let height = 0;
+      const ambientCanvas = document.getElementById("ambient-canvas");
+      const aCtx = ambientCanvas.getContext("2d");
+      let aw = 0;
+      let ah = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let originX = 0.5;
-      let originY = 0.36;
+      const pointer = { x: 0.5, y: 0.35 };
 
-      // Pointer breeze gently deflects steam & flour dust
-      const breeze = { x: 0, y: 0, targetX: 0, targetY: 0 };
-      let lastPointerX = null;
-
-      window.addEventListener("pointermove", (e) => {
-        if (lastPointerX !== null) {
-          const dx = (e.clientX - lastPointerX) * 0.04;
-          breeze.targetX = Math.max(-1.6, Math.min(1.6, dx));
-        }
-        lastPointerX = e.clientX;
-      }, { passive: true });
-
-      function updateLayoutMetrics() {
+      function resizeAmbient() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const rect = bakeStage.getBoundingClientRect();
-        originX = (rect.left + rect.width * 0.5) / Math.max(width, 1);
-        originY = (rect.top + rect.height * 0.28) / Math.max(height, 1);
+        aw = window.innerWidth;
+        ah = window.innerHeight;
+        ambientCanvas.width = aw * dpr;
+        ambientCanvas.height = ah * dpr;
+        aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      // Organic rising steam puffs (soft layered translucent mist)
-      const steamPuffs = Array.from({ length: 28 }, (_, i) => resetSteam({}, i / 28));
-
-      function resetSteam(p, initialLife) {
-        p.x = (Math.random() - 0.5) * 95;
-        p.y = (Math.random() - 0.5) * 10;
-        p.vx = (Math.random() - 0.5) * 0.22;
-        p.vy = -0.35 - Math.random() * 0.38;
-        p.radius = 16 + Math.random() * 24;
-        p.maxLife = 180 + Math.random() * 140;
-        p.life = initialLife !== undefined ? initialLife * p.maxLife : 0;
-        p.seed = Math.random() * Math.PI * 2;
-        p.swayFreq = 0.012 + Math.random() * 0.012;
-        p.swayAmp = 0.25 + Math.random() * 0.4;
-        return p;
-      }
-
-      // Natural flour motes drifting through the morning sunbeam
-      const flourMotes = Array.from({ length: 58 }, () => ({
+      const motes = Array.from({ length: 65 }, (_, i) => ({
         x: Math.random(),
         y: Math.random(),
-        size: 0.8 + Math.random() * 2.4,
-        speedY: 0.00008 + Math.random() * 0.00022,
-        speedX: (Math.random() - 0.5) * 0.00012,
-        phase: Math.random() * Math.PI * 2,
-        alpha: 0.08 + Math.random() * 0.28,
-        soft: Math.random() > 0.45
+        r: 0.7 + Math.random() * 2.1,
+        vx: (Math.random() - 0.5) * 0.00018,
+        vy: -0.00008 - Math.random() * 0.00022,
+        alpha: 0.12 + Math.random() * 0.38,
+        warm: i % 3 === 0
       }));
 
-      let time = 0;
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = e.clientX / Math.max(window.innerWidth, 1);
+        pointer.y = e.clientY / Math.max(window.innerHeight, 1);
+      }, { passive: true });
 
-      function render() {
-        time += 0.016;
-        ctx.clearRect(0, 0, width, height);
+      let t = 0;
+      function drawFrame() {
+        t += 0.016;
+        aCtx.clearRect(0, 0, aw, ah);
 
-        // Gently relax breeze back to stillness
-        breeze.targetX *= 0.94;
-        breeze.x += (breeze.targetX - breeze.x) * 0.06;
+        const gx = aw * pointer.x;
+        const gy = ah * pointer.y;
+        const glow = aCtx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(aw, ah) * 0.42);
+        glow.addColorStop(0, "rgba(229, 163, 82, 0.085)");
+        glow.addColorStop(1, "rgba(229, 163, 82, 0)");
+        aCtx.fillStyle = glow;
+        aCtx.fillRect(0, 0, aw, ah);
 
-        // 1. Flour dust drifting organically in air currents
-        for (const m of flourMotes) {
+        for (const m of motes) {
           if (!prefersReducedMotion) {
-            m.y += m.speedY;
-            m.x += m.speedX + Math.sin(time * 0.7 + m.phase) * 0.00012 + breeze.x * 0.00035;
-            if (m.y > 1.04) {
-              m.y = -0.04;
-              m.x = Math.random();
-            }
-            if (m.x > 1.04) m.x = -0.04;
-            if (m.x < -0.04) m.x = 1.04;
+            m.x += m.vx + Math.sin(t + m.y * 5) * 0.00008;
+            m.y += m.vy;
+            if (m.y < -0.05) m.y = 1.05;
+            if (m.x < -0.05) m.x = 1.05;
+            if (m.x > 1.05) m.x = -0.05;
           }
-
-          const px = m.x * width;
-          const py = m.y * height;
-
-          if (m.soft) {
-            const g = ctx.createRadialGradient(px, py, 0, px, py, m.size * 2.6);
-            g.addColorStop(0, `rgba(248, 236, 214, ${m.alpha})`);
-            g.addColorStop(1, "rgba(248, 236, 214, 0)");
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(px, py, m.size * 2.6, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillStyle = `rgba(245, 232, 210, ${m.alpha * 0.85})`;
-            ctx.beginPath();
-            ctx.arc(px, py, m.size * 0.7, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          aCtx.beginPath();
+          aCtx.arc(m.x * aw, m.y * ah, m.r, 0, Math.PI * 2);
+          aCtx.fillStyle = m.warm
+            ? `rgba(244, 207, 134, ${m.alpha})`
+            : `rgba(247, 239, 226, ${m.alpha * 0.7})`;
+          aCtx.fill();
         }
 
-        // 2. Soft curling steam rising naturally from the baked croissant
         if (!prefersReducedMotion) {
-          const baseX = originX * width;
-          const baseY = originY * height;
-
-          for (const p of steamPuffs) {
-            p.life += 1;
-            if (p.life >= p.maxLife) {
-              resetSteam(p);
-            }
-
-            const progress = p.life / p.maxLife;
-            // Fade smoothly in and dissolve gently at the top
-            const fade = Math.sin(progress * Math.PI);
-            const alpha = fade * fade * 0.075;
-
-            p.x += p.vx + Math.sin(time * 1.1 + p.seed + progress * 4) * p.swayAmp + breeze.x * (0.4 + progress);
-            p.y += p.vy;
-
-            const currentRadius = p.radius * (0.85 + progress * 1.45);
-            const sx = baseX + p.x;
-            const sy = baseY + p.y;
-
-            const steamGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, currentRadius);
-            steamGrad.addColorStop(0, `rgba(250, 240, 224, ${alpha})`);
-            steamGrad.addColorStop(0.55, `rgba(242, 222, 192, ${alpha * 0.45})`);
-            steamGrad.addColorStop(1, "rgba(242, 222, 192, 0)");
-
-            ctx.fillStyle = steamGrad;
-            ctx.beginPath();
-            ctx.arc(sx, sy, currentRadius, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          requestAnimationFrame(render);
+          requestAnimationFrame(drawFrame);
         }
       }
 
-      updateLayoutMetrics();
-      bakeStage.addEventListener("animationend", updateLayoutMetrics, { once: true });
-      window.addEventListener("resize", updateLayoutMetrics);
-      render();
+      resizeAmbient();
+      window.addEventListener("resize", resizeAmbient);
+      drawFrame();
     })();
   </script>
 </body>
